@@ -11,7 +11,7 @@ app.use(express.json());
 
 app.get("/jokebook/categories", (req, res) => {
   const result = categories;
-  res.json(result);
+  res.status(200).json(result);
 });
 
 app.get("/jokebook/joke/:category", (req, res) => {
@@ -28,7 +28,20 @@ app.get("/jokebook/joke/:category", (req, res) => {
        error: `no jokes for category ${req.params.category}`
     });
   }
-  res.json(result);
+  res.status(200).json(result);
+});
+
+app.get("/jokebook/joke", (req, res) => {
+  let result = {}
+  try{
+    const allJokes = [...funnyJoke, ...lameJoke];
+    result = allJokes[Math.floor(Math.random() * allJokes.length)];
+  }catch(err) {
+    return res.status(500).json({
+      error: "failed to get joke"
+    });
+  }
+  res.status(200).json(result);
 });
 
 app.get("/jokebook/joke/:category/:index", (req, res) => {
@@ -51,7 +64,7 @@ app.get("/jokebook/joke/:category/:index", (req, res) => {
       error: `invalid index ${req.params.index}`
     });
   }
-  res.json(result[index]);
+  res.status(200).json(result[index]);
 });
 
 app.post("/jokebook/joke/:category", (req, res) => {
